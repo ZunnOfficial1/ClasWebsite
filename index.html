@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TKJ 1 BINA JAYA</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #E8F4FD 0%, #B8D8F0 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      transition: background 0.3s ease;
+    }
+
+    /* ===== DARK MODE ===== */
+    body.dark-mode {
+      background: linear-gradient(135deg, #0A1A2A 0%, #1A2A3A 100%);
+    }
+
+    body.dark-mode .container {
+      background: #1A2A3A;
+      border-color: #2A3A4A;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    body.dark-mode .container-inner {
+      background: transparent;
+    }
+
+    body.dark-mode .header-top {
+      background: #0A1A2A;
+    }
+
+    body.dark-mode .stat-card {
+      background: #1A2A3A;
+      border-color: #2A3A4A;
+    }
+
+    body.dark-mode .stat-card .number {
+      color: #E8F4FD;
+    }
+
+    body.dark-mode .stat-card .label {
+      color: #8AB4D0;
+    }
+
+    body.dark-mode .struktur-kelas {
+      background: #1A2A3A;
+      border-color: #2A3A4A;
+    }
+
+    body.dark-mode .struktur-kelas h4 {
+      color: #E8F4FD;
+    }
+
+    body.dark-mode .struktur-item {
+      background: #0A1A2A;
+      border-color: #2A3A4A;
+    }
+
+    body.dark-mode .struktur-item .info .nama {
+      color: #E8F4FD;
+    }
+
+    body.dark-mode .struktur-item .info .jabatan {
+      color: #8AB4D0;
+    }
+
+    body.dark-mode .right-panel {
+      background: #1A2A3A;
+      border-color: #2A3A4A;
+    }
+
+    body.dark-mode .right-panel .label-section {
+      color: #E8F4FD;
+    }
+
+    body.dark-mode .carousel-item {
+      background: #0A1A2A;
+      border-color: #2A3A4A;
+    }
+
+    body.dark-mode .carousel-item h5 {
+      color: #E8F4FD;
+    }
+
+    body.dark-mode .carousel-item .role {
+      color: #8AB4D0;
+    }
+
+    body.dark-mode .carousel-controls button {
+      background: #0A1A2A;
+      border-color: #2A3A4A;
+      color: #E8F4FD;
+    }
+
+    body.dark-mode .carousel-controls button:hover {
+      background: #2E7BB5;
+      color: white;
+    }
+
+    body.dark-mode .nav-tabs {
+      border-bottom-color: #2A3A4A;
+    }
+
+    body.dark-mode .nav-tabs button {
+      color: #8AB4D0;
+    }
+
+    body.dark-mode .nav-tabs button:hover {
+      background: #1A2A3A;
+      color: #E8F4FD;
+    }
+
+    body.dark-mode .nav-tabs button.active {
+      background: #F9A826;
+      color: #0A1A2A;
+    }
+
+    body.dark-mode .jadwal-table th {
+      background: #0A1A2A;
+      color: #E8F4FD;
+    }
+
+    body.dark-mode .jadwal-table td {
+      border-bottom-color: #2A3A4A;
+    }
+
+    body.dark-mode .jadwal-table tr:nth-child(even) {
+      background: #1A2A3A;
+    }
+
+    body.dark-mode .cerita-kelas p {
+      color: #8AB4D0;
+    }
+
+    body.dark-mode .cerita-kelas h4 {
+      color: #E8F4FD;
+    }
+
+    body.dark-mode .cerita-kelas .visi-misi {
+      background: #0A1A2A;
+      border-left-color: #F9A826;
+    }
+
+    body.dark-mode #siswaList .siswa-item {
+      border-bottom-color: #2A3A4A;
+      color: #E8F4FD;
+    }
+
+    body.dark-mode #siswaList .siswa-item .nis {
+      color: #8AB4D0;
+    }
+
+    body.dark-mode .badge-kelas {
+      background: #F9A826;
+      color: #0A1A2A;
+    }
+
+    body.dark-mode .badge-kelas[style*="background:#0A2A4A"] {
+      background: #2E7BB5 !important;
+      color: white !important;
+    }
+
+    body.dark-mode .foto-kelas {
+      background: #1A2A3A;
+    }
+
+    body.dark-mode .jadwal-table .istirahat {
+      background: #2A1A0A;
+      color: #F9A826;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1100px;
+      width: 100%;
+      height: 0;
+      padding-bottom: 56.25%;
+      position: relative;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(10, 42, 74, 0.25);
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .container-inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 20px 28px 16px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    /* ===== HEADER ===== */
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+      background: #0A2A4A;
+      padding: 10px 18px;
+      border-radius: 14px;
+      color: white;
+      transition: background 0.3s ease;
+    }
+
+    .header-top h1 {
+      font-size: 1.3rem;
+      color: white;
+      font-weight: 700;
+    }
+
+    .header-top h1 span {
+      color: #F9A826;
+    }
+
+    .header-top .subtitle {
+      font-size: 0.7rem;
+      color: #8AB4D0;
+      font-weight: 400;
+    }
+
+    .header-top .tahun {
+      font-size: 0.6rem;
+      color: #8AB4D0;
+      background: rgba(255,255,255,0.08);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* ===== TOGGLE DARK/LIGHT ===== */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.1);
+      padding: 4px 8px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer;
+      transition: 0.3s;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .theme-toggle .icon {
+      font-size: 0.9rem;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .theme-toggle .icon.active {
+      color: #F9A826;
+    }
+
+    /* ===== FOTO KELAS ===== */
+    .foto-wrapper {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(10, 42, 74, 0.15);
+    }
+
+    .foto-kelas {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+      background: #2E7BB5;
+    }
+
+    /* ===== NAVIGASI TAB ===== */
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+      border-bottom: 2px solid #E8F0F8;
+      padding-bottom: 4px;
+      flex-wrap: wrap;
+      transition: border-color 0.3s ease;
+    }
+
+    .nav-tabs button {
+      background: transparent;
+      border: none;
+      padding: 4px 14px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #4A6A8A;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-tabs button:hover {
+      background: #E8F4FD;
+      color: #0A2A4A;
+    }
+
+    .nav-tabs button.active {
+      background: #0A2A4A;
+      color: white;
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      gap: 16px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .left-panel {
+      flex: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .stat-card {
+      background: #F5F9FF;
+      border-radius: 12px;
+      padding: 6px 4px;
+      text-align: center;
+      border: 1px solid #E8F0F8;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .stat-card .number {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0A2A4A;
+      transition: color 0.3s ease;
+    }
+
+    .stat-card .label {
+      font-size: 0.5rem;
+      color: #4A6A8A;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .struktur-kelas {
+      background: #F8FBFF;
+      border-radius: 14px;
+      padding: 8px 14px;
+      border: 1px solid #E8F0F8;
+      flex-shrink: 0;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .struktur-kelas h4 {
+      font-size: 0.7rem;
+      color: #0A2A4A;
+      margin-bottom: 6px;
+      font-weight: 700;
+      transition: color 0.3s ease;
+    }
+
+    .struktur-kelas h4 i {
+      color: #F9A826;
+    }
+
+    .struktur-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .struktur-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      padding: 4px 12px 4px 4px;
+      border-radius: 40px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      border: 1px solid #E8F0F8;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .struktur-item img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #0A2A4A;
+      background: #D6E6F5;
+    }
+
+    .struktur-item .info .nama {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #0A2A4A;
+      transition: color 0.3s ease;
+    }
+
+    .struktur-item .info .jabatan {
+      font-size: 0.5rem;
+      color: #4A6A8A;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .tab-content {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .jadwal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.55rem;
+    }
+
+    .jadwal-table th {
+      background: #0A2A4A;
+      color: white;
+      padding: 3px 4px;
+      text-align: center;
+      font-weight: 600;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .jadwal-table td {
+      padding: 3px 4px;
+      border-bottom: 1px solid #E8F0F8;
+      text-align: center;
+      vertical-align: middle;
+      transition: border-color 0.3s ease;
+    }
+
+    .jadwal-table tr:nth-child(even) {
+      background: #F8FBFF;
+      transition: background 0.3s ease;
+    }
+
+    .jadwal-table .kosong {
+      color: #B0C8DD;
+    }
+
+    .jadwal-table .istirahat {
+      background: #FFF3E0;
+      font-weight: 600;
+      color: #E67E22;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .cerita-kelas h4 {
+      font-size: 0.75rem;
+      color: #0A2A4A;
+      margin: 6px 0 2px;
+      transition: color 0.3s ease;
+    }
+
+    .cerita-kelas p {
+      font-size: 0.65rem;
+      color: #2A4A6A;
+      line-height: 1.5;
+      margin-bottom: 4px;
+      transition: color 0.3s ease;
+    }
+
+    .cerita-kelas .visi-misi {
+      background: #F0F7FF;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border-left: 3px solid #F9A826;
+      margin: 4px 0;
+      font-size: 0.65rem;
+      transition: background 0.3s ease;
+    }
+
+    #siswaList {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px 12px;
+      max-height: 130px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    #siswaList .siswa-item {
+      font-size: 0.6rem;
+      padding: 2px 4px;
+      border-bottom: 1px solid #f0f5fa;
+      display: flex;
+      justify-content: space-between;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    #siswaList .siswa-item .nis {
+      color: #4A6A8A;
+      transition: color 0.3s ease;
+    }
+
+    .right-panel {
+      flex: 6;
+      background: #F8FBFF;
+      border-radius: 14px;
+      padding: 8px 12px;
+      border: 1px solid #E8F0F8;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .right-panel .label-section {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: #0A2A4A;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      transition: color 0.3s ease;
+    }
+
+    .right-panel .label-section i {
+      color: #F9A826;
+    }
+
+    .carousel-container {
+      overflow: hidden;
+      border-radius: 12px;
+      flex: 1;
+      position: relative;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 10px;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      height: 100%;
+      align-items: center;
+    }
+
+    .carousel-item {
+      min-width: 100px;
+      background: white;
+      border-radius: 14px;
+      padding: 8px 6px 6px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border: 1px solid #E8F0F8;
+      flex-shrink: 0;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .carousel-item img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #0A2A4A;
+      background: #D6E6F5;
+      margin-bottom: 4px;
+    }
+
+    .carousel-item h5 {
+      font-size: 0.6rem;
+      color: #0A2A4A;
+      font-weight: 700;
+      transition: color 0.3s ease;
+    }
+
+    .carousel-item .role {
+      font-size: 0.5rem;
+      color: #4A6A8A;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .carousel-controls button {
+      background: white;
+      border: 1px solid #D6E6F5;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #0A2A4A;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.7rem;
+    }
+
+    .carousel-controls button:hover {
+      background: #0A2A4A;
+      color: white;
+    }
+
+    .badge-kelas {
+      background: #F9A826;
+      color: #0A2A4A;
+      padding: 2px 12px;
+      border-radius: 20px;
+      font-size: 0.55rem;
+      font-weight: 700;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .badge-kelas i {
+      color: #0A2A4A;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 820px) {
+      .container {
+        padding-bottom: 0;
+        height: auto;
+        aspect-ratio: auto;
+      }
+      .container-inner {
+        position: relative;
+        padding: 16px;
+        height: auto;
+        min-height: 90vh;
+      }
+      .main-content {
+        flex-direction: column;
+      }
+      .left-panel { flex: none; }
+      .right-panel { flex: none; min-height: 160px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      #siswaList { grid-template-columns: 1fr; max-height: 120px; }
+      .header-top .tahun { display: none; }
+    }
+
+    @media (max-width: 500px) {
+      .struktur-row { flex-direction: column; align-items: stretch; }
+      .header-top h1 { font-size: 1rem; }
+      .header-top { flex-direction: column; gap: 4px; align-items: flex-start; }
+      .nav-tabs button { font-size: 0.55rem; padding: 3px 10px; }
+      .carousel-item { min-width: 80px; }
+      .carousel-item img { width: 44px; height: 44px; }
+      .jadwal-table { font-size: 0.45rem; }
+      .jadwal-table th, .jadwal-table td { padding: 2px 2px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="container-inner">
+
+    <!-- HEADER -->
+    <div class="header-top">
+      <div>
+        <h1>Kelas <span>TKJ 1 BINA JAYA</span></h1>
+        <div class="subtitle">SMK BINA JAYA TAHUN AJARAN 2026/2027</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="tahun">
+          <i class="fas fa-calendar-alt"></i> 2025
+        </div>
+        <!-- Toggle Dark/Light Mode -->
+        <div class="theme-toggle" id="themeToggle" title="Ganti mode terang/gelap">
+          <span class="icon" id="iconSun"><i class="fas fa-sun"></i></span>
+          <span class="icon" id="iconMoon"><i class="fas fa-moon"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOTO KELAS -->
+    <div class="foto-wrapper">
+      <img id="fotoKelas" class="foto-kelas" 
+           src="https://ganga--link--ghhzdp9sv8hk.code.run/i/360v6t4o" 
+           alt="Foto Kelas">
+    </div>
+
+    <!-- NAVIGASI TAB -->
+    <div class="nav-tabs">
+      <button class="active" data-tab="ringkasan">Ringkasan</button>
+      <button data-tab="siswa">Siswa</button>
+      <button data-tab="jadwal">Jadwal</button>
+      <button data-tab="cerita">Cerita</button>
+      <button data-tab="kegiatan">Kegiatan</button>
+    </div>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-content">
+
+      <!-- KIRI -->
+      <div class="left-panel">
+
+        <!-- Statistik -->
+        <div class="stats-grid">
+          <div class="stat-card"><div class="number">52</div><div class="label">Total Siswa</div></div>
+          <div class="stat-card"><div class="number">12</div><div class="label">Mapel</div></div>
+          <div class="stat-card"><div class="number">5</div><div class="label">Pengumuman</div></div>
+          <div class="stat-card"><div class="number">8</div><div class="label">Kegiatan</div></div>
+        </div>
+
+        <!-- Struktur Kelas -->
+        <div class="struktur-kelas">
+          <h4><i class="fas fa-users"></i> Struktur Kelas</h4>
+          <div class="struktur-row" id="strukturRow"></div>
+        </div>
+
+        <!-- TAB: RINGKASAN -->
+        <div id="tab-ringkasan" class="tab-content active">
+          <div class="cerita-kelas">
+            <p style="font-size:0.65rem; margin-top:4px;">
+              <i class="fas fa-quote-left" style="color:#F9A826;"></i> 
+              Ini adalah kisah dari class TKJ 1 Bina Jaya yang ingin berkembang semakin maju dan giat untuk belajar. Kami class TKJ 1 adalah satu keluarga, tidak melihat dari fisik, wajah, ataupun agama. Kami class TKJ menerima semua kekurangan dan kelebihan.
+            </p>
+            <div style="margin-top:6px;">
+              <span class="badge-kelas"><i class="fas fa-star"></i> #KelasKeluarga</span>
+              <span class="badge-kelas" style="background:#0A2A4A; color:white;"><i class="fas fa-fire" style="color:#F9A826;"></i> #BinaJayaJuara</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: SISWA -->
+        <div id="tab-siswa" class="tab-content">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span style="font-size:0.6rem; font-weight:600; color:#0A2A4A;">
+              <i class="fas fa-users" style="color:#F9A826;"></i> 52 Siswa
+            </span>
+            <span style="font-size:0.5rem; color:#4A6A8A;">No. Urut</span>
+          </div>
+          <div id="siswaList"></div>
+        </div>
+
+        <!-- TAB: JADWAL -->
+        <div id="tab-jadwal" class="tab-content">
+          <table class="jadwal-table">
+            <thead>
+              <tr>
+                <th>Jam</th>
+                <th>Senin</th>
+                <th>Selasa</th>
+                <th>Rabu</th>
+                <th>Kamis</th>
+                <th>Jumat</th>
+                <th>Sabtu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>07:00</td>
+                <td>Upacara</td>
+                <td>PAI</td>
+                <td>MTK</td>
+                <td>Sejarah</td>
+                <td>MTK</td>
+                <td>PJOK</td>
+              </tr>
+              <tr>
+                <td>07:35</td>
+                <td>MDJ</td>
+                <td>PAI</td>
+                <td>MTK</td>
+                <td>Sejarah</td>
+                <td>MTK</td>
+                <td>PJOK</td>
+              </tr>
+              <tr>
+                <td>08:10</td>
+                <td>MDJ</td>
+                <td>PPKN</td>
+                <td>B.Indo</td>
+                <td>Informatika</td>
+                <td>Seni Budaya</td>
+                <td>B.Inggris</td>
+              </tr>
+              <tr>
+                <td>09:00</td>
+                <td>MDJ</td>
+                <td>PPKN</td>
+                <td>B.Indo</td>
+                <td>Informatika</td>
+                <td>Seni Budaya</td>
+                <td>B.Inggris</td>
+              </tr>
+              <tr class="istirahat">
+                <td>09:35</td>
+                <td colspan="6">ISTIRAHAT</td>
+              </tr>
+              <tr>
+                <td>10:05</td>
+                <td>PAJ</td>
+                <td>MDJ</td>
+                <td>IPAS</td>
+                <td>Informatika</td>
+                <td>IPAS</td>
+                <td>B.Inggris</td>
+              </tr>
+              <tr>
+                <td>10:35</td>
+                <td>PAJ</td>
+                <td>PAI</td>
+                <td>IPAS</td>
+                <td>Informatika</td>
+                <td>IPAS</td>
+                <td>B.Inggris</td>
+              </tr>
+              <tr>
+                <td>11:10</td>
+                <td>WDKdBT</td>
+                <td>PAJ</td>
+                <td>B.Indo</td>
+                <td>KKD</td>
+                <td>-</td>
+                <td>B.Inggris</td>
+              </tr>
+              <tr>
+                <td>12:00</td>
+                <td>WDKdBT</td>
+                <td>PAJ</td>
+                <td>B.Indo</td>
+                <td>KKD</td>
+                <td>-</td>
+                <td>-</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="font-size:0.5rem; color:#4A6A8A; margin-top:4px; text-align:center;">
+            <span class="badge-kelas" style="background:#FFF3E0; color:#E67E22; font-size:0.45rem;">ISTIRAHAT</span>
+          </div>
+        </div>
+
+        <!-- TAB: CERITA -->
+        <div id="tab-cerita" class="tab-content">
+          <div class="cerita-kelas">
+            <h4>📖 Visi Misi Kami</h4>
+            <p>Menciptakan lingkungan yang damai anti bullying dan menjadi lulusan terbaik di SMK Bina Jaya.</p>
+            <div class="visi-misi">
+              <strong>Visi:</strong> Kelas unggulan yang berkarakter dan berprestasi.<br>
+              <strong>Misi:</strong> 1) Meningkatkan prestasi. 2) Gotong royong. 3) Peduli lingkungan.
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: KEGIATAN -->
+        <div id="tab-kegiatan" class="tab-content">
+          <div style="font-size:0.65rem; color:#2A4A6A;">
+            <p><strong>🏆 Lomba Agustusan</strong> — pukul 07:00-11:30</p>
+            <p><strong>📚 Baca Al-Quran Bersama</strong> — 06:35-07:40</p>
+            <p><strong>🧪 Praktikum TKJ</strong> — Setiap Senin</p>
+            <p><strong>🌿 Senam Pagi</strong> — Setiap Sabtu</p>
+            <p><strong>🎭 Kegiatan Ekstrakurikuler</strong> — Setiap Minggu</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- KANAN: CAROUSEL -->
+      <div class="right-panel">
+        <div class="label-section">
+          <span><i class="fas fa-user-circle"></i> Pengurus</span>
+          <span style="font-size:0.5rem; opacity:0.6;"><i class="fas fa-arrow-left"></i> geser <i class="fas fa-arrow-right"></i></span>
+        </div>
+        <div class="carousel-container">
+          <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+        <div class="carousel-controls">
+          <button onclick="geserKiri()"><i class="fas fa-chevron-left"></i></button>
+          <button onclick="geserKanan()"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ===== DATA =====
+    const carouselData = [
+      { foto: 'https://ganga--link--ghhzdp9sv8hk.code.run/i/vn7vwv5b', nama: 'Imam', jabatan: 'Ketua Kelas' },
+      { foto: 'https://ganga--link--ghhzdp9sv8hk.code.run/i/askmh6xj', nama: 'Nazwa Paramita', jabatan: 'Wakil Ketua' },
+      { foto: 'https://ganga--link--ghhzdp9sv8hk.code.run/i/t8ohnlih', nama: 'Nabila Citra Kirana', jabatan: 'Bendahara' },
+      { foto: 'https://ganga--link--ghhzdp9sv8hk.code.run/i/xzp2l1ie', nama: 'Zuhira', jabatan: 'Sekretaris' },
+      { foto: 'https://ganga--link--ghhzdp9sv8hk.code.run/i/izie7qf6', nama: 'Keysa', jabatan: 'Sekertaris2' },
+      { foto: 'https://ganga--link--ghhzdp9sv8hk.code.run/i/1wx8bqzw', nama: 'Arif Lestari', jabatan: '7K' }
+    ];
+
+    const strukturData = [
+      { foto: 'https://ganga--link--ghhzdp9sv8hk.code.run/i/vn7vwv5b', nama: 'Imam', jabatan: 'Ketua' },
+      { foto: 'https://ganga--link--ghhzdp9sv8hk.code.run/i/xzp2l1ie', nama: 'Zuhira', jabatan: 'Sekretaris' },
+      { foto: 'https://ganga--link--ghhzdp9sv8hk.code.run/i/t8ohnlih', nama: 'Nabila Citra Kirana', jabatan: 'Bendahara' },
+      { foto: 'https://ganga--link--ghhzdp9sv8hk.code.run/i/askmh6xj', nama: 'Nazwa Paramita', jabatan: 'Wakil Ketua' }
+    ];
+
+    const siswaData = [
+      { nama: 'Abid Bassam', no: '1' },
+      { nama: 'Aditya Muhamad Rizqi', no: '2' },
+      { nama: 'Ahdawiyah', no: '3' },
+      { nama: 'Ahmad Prayogo', no: '4' },
+      { nama: 'Aisyah', no: '5' },
+      { nama: 'Aisyah Putri Marlen', no: '6' },
+      { nama: 'Alifia Earanunuri', no: '7' },
+      { nama: 'Anggun Nayla Riski', no: '8' },
+      { nama: 'Anindya Pradito', no: '9' },
+      { nama: 'Arif Rahman', no: '10' },
+      { nama: 'Aurellia Kasih', no: '11' },
+      { nama: 'AXL Pratama', no: '12' },
+      { nama: 'Clarisa', no: '13' },
+      { nama: 'Derli Yansa Putra', no: '14' },
+      { nama: 'Devita Fitriani Berlian', no: '15' },
+      { nama: 'Farel Prayogi', no: '16' },
+      { nama: 'Fira aulia', no: '17' },
+      { nama: 'Hafiza Ghina Putri', no: '18' },
+      { nama: 'Hakan Bahtiar Safaraz', no: '19' },
+      { nama: 'Imam Maliki', no: '20' },
+      { nama: 'Ivan Bahdim', no: '21' },
+      { nama: 'Jeni Fitri Ramadani', no: '22' },
+      { nama: 'Kheisya Hendri Putri', no: '23' },
+      { nama: 'Kirana Tri Kasih', no: '24' },
+      { nama: 'M. Anugrah Juniansyah', no: '25' },
+      { nama: 'M. Arfani', no: '26' },
+      { nama: 'M. Dava ibramansyah', no: '27' },
+      { nama: 'M. Irhandi', no: '28' },
+      { nama: 'M. Leo Saputra', no: '29' },
+      { nama: 'M. Riko Febrian', no: '30' },
+      { nama: 'Muhammad Darwin', no: '31' },
+      { nama: 'Muhammad Nico', no: '32' },
+      { nama: 'Muhammad Rafliansyah', no: '33' },
+      { nama: 'Muhammad Zafry', no: '34' },
+      { nama: 'Nabila Citra Kirana', no: '35' },
+      { nama: 'Nawwa Paramitha', no: '36' },
+      { nama: 'Novita Sari', no: '37' },
+      { nama: 'Putra Adi Winata', no: '38' },
+      { nama: 'Putri aini', no: '39' },
+      { nama: 'Queensa Az-Zahra', no: '40' },
+      { nama: 'Rahma Alfiansyah', no: '41' },
+      { nama: 'Raihan Kurniawan', no: '42' },
+      { nama: 'Rendi Ahmad Revaldy', no: '43' },
+      { nama: 'Ridho Ramadhan', no: '44' },
+      { nama: 'Ririn Ardini', no: '45' },
+      { nama: 'Said agil akbar', no: '46' },
+      { nama: 'Septya Syafitri', no: '47' },
+      { nama: 'Syifah Tri Alnazua', no: '48' },
+      { nama: 'Topan', no: '49' },
+      { nama: 'Tri andini', no: '50' },
+      { nama: 'Zahratusyifa', no: '51' },
+      { nama: 'Zuhira', no: '52' }
+    ];
+
+    // ===== RENDER =====
+    const track = document.getElementById('carouselTrack');
+    function renderCarousel() {
+      track.innerHTML = '';
+      carouselData.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'carousel-item';
+        div.innerHTML = `
+          <img src="${item.foto}" alt="${item.nama}" 
+               onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(item.nama)}&background=0A2A4A&color=fff&size=56'">
+          <h5>${item.nama}</h5>
+          <div class="role">${item.jabatan}</div>
+        `;
+        track.appendChild(div);
+      });
+    }
+
+    const strukturRow = document.getElementById('strukturRow');
+    function renderStruktur() {
+      strukturRow.innerHTML = '';
+      strukturData.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'struktur-item';
+        div.innerHTML = `
+          <img src="${item.foto}" alt="${item.nama}" 
+               onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(item.nama)}&background=0A2A4A&color=fff&size=28'">
+          <div class="info">
+            <span class="nama">${item.nama}</span>
+            <span class="jabatan">${item.jabatan}</span>
+          </div>
+        `;
+        strukturRow.appendChild(div);
+      });
+    }
+
+    function renderSiswa() {
+      const container = document.getElementById('siswaList');
+      if (!container) return;
+      container.innerHTML = '';
+      siswaData.forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'siswa-item';
+        div.innerHTML = `
+          <span><strong>${s.nama}</strong></span>
+          <span class="nis">${s.no}</span>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // ===== CAROUSEL GESER =====
+    let currentIndex = 0;
+    function updateCarousel() {
+      const items = track.children;
+      if (!items.length) return;
+      const itemWidth = items[0].offsetWidth + 10;
+      const containerWidth = track.parentElement.offsetWidth;
+      const maxIndex = Math.max(0, items.length - Math.floor(containerWidth / itemWidth));
+      if (currentIndex > maxIndex) currentIndex = maxIndex;
+      if (currentIndex < 0) currentIndex = 0;
+      track.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+    }
+
+    window.geserKiri = function() {
+      const items = track.children;
+      if (!items.length) return;
+      const itemWidth = items[0].offsetWidth + 10;
+      const containerWidth = track.parentElement.offsetWidth;
+      const maxIndex = Math.max(0, items.length - Math.floor(containerWidth / itemWidth));
+      currentIndex = currentIndex > 0 ? currentIndex - 1 : maxIndex;
+      updateCarousel();
+    };
+
+    window.geserKanan = function() {
+      const items = track.children;
+      if (!items.length) return;
+      const itemWidth = items[0].offsetWidth + 10;
+      const containerWidth = track.parentElement.offsetWidth;
+      const maxIndex = Math.max(0, items.length - Math.floor(containerWidth / itemWidth));
+      currentIndex = currentIndex < maxIndex ? currentIndex + 1 : 0;
+      updateCarousel();
+    };
+
+    // ===== TAB =====
+    document.querySelectorAll('.nav-tabs button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const tab = this.dataset.tab;
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        const target = document.getElementById('tab-' + tab);
+        if (target) target.classList.add('active');
+      });
+    });
+
+    // ===== TOGGLE DARK/LIGHT MODE =====
+    const themeToggle = document.getElementById('themeToggle');
+    const iconSun = document.getElementById('iconSun');
+    const iconMoon = document.getElementById('iconMoon');
+    let darkMode = false;
+
+    themeToggle.addEventListener('click', function() {
+      darkMode = !darkMode;
+      document.body.classList.toggle('dark-mode', darkMode);
+      
+      if (darkMode) {
+        iconSun.style.display = 'none';
+        iconMoon.style.display = 'inline';
+        iconMoon.classList.add('active');
+        iconSun.classList.remove('active');
+      } else {
+        iconSun.style.display = 'inline';
+        iconMoon.style.display = 'none';
+        iconSun.classList.add('active');
+        iconMoon.classList.remove('active');
+      }
+    });
+
+    // Default: mode terang (matahari aktif)
+    iconSun.style.display = 'inline';
+    iconMoon.style.display = 'none';
+    iconSun.classList.add('active');
+
+    // ===== INIT =====
+    renderCarousel();
+    renderStruktur();
+    renderSiswa();
+
+    setTimeout(() => updateCarousel(), 150);
+    window.addEventListener('resize', () => {
+      clearTimeout(window._resizeCarousel);
+      window._resizeCarousel = setTimeout(updateCarousel, 150);
+    });
+
+  })();
+</script>
+
+</body>
+</html>
